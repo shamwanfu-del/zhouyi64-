@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>周易六十四卦詳解・銅錢起卦與易經全解</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-seal" aria-hidden="true">周<br>易</div>
+        <div>
+          <h1 class="brand-title">周易六十四卦詳解</h1>
+          <p class="brand-subtitle">三枚銅錢正反面（頭／尾）六次起卦・朱熹變占斷卦・六十四卦全解典籍</p>
+        </div>
+      </div>
+      <nav class="nav-tabs" role="tablist" aria-label="主要功能選單">
+        <button class="nav-tab active" role="tab" aria-selected="true" data-tab="divination">🪙 銅錢起卦（頭／尾）</button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-tab="encyclopedia">📜 六十四卦總覽</button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-tab="matrix">☰ 八卦速查矩陣</button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-tab="guide">📖 占卜古法與規則</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- TAB 1: 銅錢起卦（頭／尾選擇） -->
+    <section id="tab-divination" class="tab-panel active" role="tabpanel">
+      <div class="divination-layout">
+        <!-- 左側：銅錢正反面（頭／尾）手動選擇與投擲 -->
+        <div class="card">
+          <h2 class="section-heading">
+            <span class="accent-dot"></span>
+            金錢卦・三枚銅錢投擲六次（手動選頭／尾或模擬搖卦）
+          </h2>
+          <p class="section-desc">
+            靜心默念所問之事，準備三枚硬幣連續投擲六次（<strong>由下而上</strong>依序填入初爻至上爻）。您可直接點擊每枚硬幣選擇 <strong>「頭（正面）」</strong> 或 <strong>「尾（反面）」</strong>，亦可點選下方按鈕模擬擲銅錢。
+          </p>
+
+          <!-- 硬幣正反面（頭／尾）對應規則切換與實物圖解對照 -->
+          <div class="rule-banner">
+            <div class="rule-banner-top">
+              <div class="rule-title">⚙️ 硬幣「頭（正面）／尾（反面）」陰陽定義與實物圖照對照</div>
+              <div class="rule-segmented" role="group" aria-label="硬幣正反面定義">
+                <button type="button" class="rule-option active" id="rule-traditional" data-rule="traditional">
+                  傳統古錢法（頭字＝陰2・尾背＝陽3）
+                </button>
+                <button type="button" class="rule-option" id="rule-modern" data-rule="modern">
+                  現代硬幣法（頭正＝陽3・尾反＝陰2）
+                </button>
+              </div>
+            </div>
+
+            <!-- 古代銅錢與現代硬幣正反面（頭／尾）實物圖照對照 -->
+            <div class="coin-ref-grid" aria-label="古代銅錢與現代硬幣正反面參考圖">
+              <div class="coin-ref-card active" id="ref-card-traditional" data-rule="traditional" role="button" tabindex="0">
+                <div class="coin-ref-header">
+                  <span class="coin-ref-title">🪙 古代銅錢（乾隆通寶）</span>
+                  <span class="coin-ref-status" id="ref-status-traditional">目前使用</span>
+                </div>
+                <div class="coin-ref-pair">
+                  <div class="coin-ref-item">
+                    <img src="images/ancient_head.jpg" alt="古代銅錢正面（乾隆通寶字面）" class="coin-ref-img">
+                    <div class="coin-ref-label">頭・正面（字面＝陰 2）</div>
+                    <div class="coin-ref-desc">印有「乾隆通寶」漢字</div>
+                  </div>
+                  <div class="coin-ref-item">
+                    <img src="images/ancient_tail.jpg" alt="古代銅錢反面（滿文背紋）" class="coin-ref-img">
+                    <div class="coin-ref-label">尾・反面（背面＝陽 3）</div>
+                    <div class="coin-ref-desc">印有滿文與背紋無漢字</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="coin-ref-card" id="ref-card-modern" data-rule="modern" role="button" tabindex="0">
+                <div class="coin-ref-header">
+                  <span class="coin-ref-title">🪙 現代硬幣（10 圓範例）</span>
+                  <span class="coin-ref-status" id="ref-status-modern">點擊切換</span>
+                </div>
+                <div class="coin-ref-pair">
+                  <div class="coin-ref-item">
+                    <img src="images/modern_head.jpg" alt="現代硬幣正面（人像頭面）" class="coin-ref-img">
+                    <div class="coin-ref-label">頭・正面（人像＝陽 3）</div>
+                    <div class="coin-ref-desc">印有人像或國徽的一面</div>
+                  </div>
+                  <div class="coin-ref-item">
+                    <img src="images/modern_tail.jpg" alt="現代硬幣反面（面額數字尾面）" class="coin-ref-img">
+                    <div class="coin-ref-label">尾・反面（數字＝陰 2）</div>
+                    <div class="coin-ref-desc">印有面額數字與花紋</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="rule-legend" id="rule-legend">
+              <!-- 由 app.js 動態渲染四種組合說明 -->
+            </div>
+          </div>
+
+          <!-- 所問之事與操作工具列 -->
+          <div class="question-row">
+            <input type="text" id="divination-question" class="input-text" placeholder="請輸入心中所問之事（選填，例如：近期事業轉職、合作前景、某項抉擇…）">
+          </div>
+
+          <div class="action-toolbar">
+            <button type="button" class="btn btn-primary" id="btn-toss-next">🪙 擲下一爻</button>
+            <button type="button" class="btn btn-gold" id="btn-toss-all">✨ 一鍵連擲六次</button>
+            <button type="button" class="btn" id="btn-reset-coins">↺ 清除重設</button>
+            <span class="progress-pill" id="toss-progress">已完成 0 / 6 爻</span>
+          </div>
+
+          <!-- 六爻銅錢選擇列（畫面上方為上爻，下方為初爻，符合易經由下而上排法） -->
+          <div class="throws-stack" id="throws-stack">
+            <!-- 由 app.js 渲染 6 列（第6次上爻 至 第1次初爻） -->
+          </div>
+        </div>
+
+        <!-- 右側：即時卦象預覽與歷史紀錄 -->
+        <div class="preview-sticky">
+          <div class="card">
+            <h3 class="section-heading" style="font-size:1.15rem;">
+              <span class="accent-dot"></span>
+              即時排盤預覽（由下而上成卦）
+            </h3>
+            <div class="hex-visual-box">
+              <div id="live-status-text" style="font-size:0.86rem; color:var(--ink-secondary);">
+                請依序選擇或投擲六爻銅錢（頭／尾）
+              </div>
+              <div class="hex-svg-wrap" id="live-hex-bars" aria-label="即時六爻卦畫">
+                <!-- 6 條即時卦畫 -->
+              </div>
+              <div class="preview-dual">
+                <div class="mini-hex-panel">
+                  <div class="mini-hex-title">本卦（現狀）</div>
+                  <div class="mini-hex-name" id="preview-main-name">尚未成卦</div>
+                  <div class="mini-hex-sub" id="preview-main-sub">尚須完成六爻</div>
+                </div>
+                <div class="mini-hex-panel">
+                  <div class="mini-hex-title">變卦／之卦（趨勢）</div>
+                  <div class="mini-hex-name" id="preview-changed-name">尚未成卦</div>
+                  <div class="mini-hex-sub" id="preview-changed-sub">靜卦或動爻變化</div>
+                </div>
+              </div>
+              <div style="margin-top:0.9rem;">
+                <button type="button" class="btn btn-primary" id="btn-scroll-reading" style="width:100%; display:none;">
+                  查看完整排盤與朱熹斷卦詳解 ↓
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 起卦紀錄 -->
+          <div class="card history-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
+              <h3 class="section-heading" style="font-size:1.05rem; margin:0;">
+                <span class="accent-dot"></span>
+                近期起卦紀錄
+              </h3>
+              <button type="button" class="btn btn-sm" id="btn-clear-history">清空</button>
+            </div>
+            <div class="history-list" id="history-list">
+              <div style="font-size:0.84rem; color:var(--ink-muted); text-align:center; padding:0.75rem 0;">
+                尚無起卦紀錄，完成六次投擲或選擇後將自動保存。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 解卦結果區（成卦後展開） -->
+      <div id="reading-result-container" class="reading-section" style="display:none;">
+        <!-- 由 app.js 渲染完整本卦、互卦、變卦與朱熹斷卦詳解 -->
+      </div>
+    </section>
+
+    <!-- TAB 2: 六十四卦總覽 -->
+    <section id="tab-encyclopedia" class="tab-panel" role="tabpanel">
+      <div class="card" style="margin-bottom:1.25rem;">
+        <h2 class="section-heading">
+          <span class="accent-dot"></span>
+          周易六十四卦全覽與詳解
+        </h2>
+        <p class="section-desc">
+          收錄《周易》上經三十卦、下經三十四卦完整卦辭、大象傳、白話詳解、運勢指引與三百八十四爻辭（含用九、用六）。點擊任一卦卡即可檢視完整詳解與互卦／錯卦／綜卦。
+        </p>
+        <div class="filter-bar">
+          <input type="text" id="search-input" class="input-text" placeholder="搜尋卦名、卦序、卦辭、大象金句或關鍵字（如：乾、自強不息、泰、既濟…）">
+          <select id="filter-section" class="select-box" aria-label="篩選上下經">
+            <option value="all">全部經卷（64 卦）</option>
+            <option value="上經">上經（第 1–30 卦）</option>
+            <option value="下經">下經（第 31–64 卦）</option>
+          </select>
+          <select id="filter-palace" class="select-box" aria-label="篩選八宮">
+            <option value="all">全部八宮</option>
+            <option value="乾宮">乾宮（屬金）</option>
+            <option value="坤宮">坤宮（屬土）</option>
+            <option value="震宮">震宮（屬木）</option>
+            <option value="巽宮">巽宮（屬木）</option>
+            <option value="坎宮">坎宮（屬水）</option>
+            <option value="離宮">離宮（屬火）</option>
+            <option value="艮宮">艮宮（屬土）</option>
+            <option value="兌宮">兌宮（屬金）</option>
+          </select>
+          <select id="filter-fortune" class="select-box" aria-label="篩選吉凶等級">
+            <option value="all">全部吉凶</option>
+            <option value="上上卦">上上卦</option>
+            <option value="中上卦">中上卦</option>
+            <option value="中中卦">中中卦</option>
+            <option value="中下卦">中下卦</option>
+            <option value="下下卦">下下卦</option>
+          </select>
+          <span class="progress-pill" id="encyclopedia-count">共 64 卦</span>
+        </div>
+      </div>
+
+      <div class="hex-grid" id="hexagram-grid">
+        <!-- 由 app.js 渲染 64 卦卡片 -->
+      </div>
+    </section>
+
+    <!-- TAB 3: 八卦速查矩陣 -->
+    <section id="tab-matrix" class="tab-panel" role="tabpanel">
+      <div class="card">
+        <h2 class="section-heading">
+          <span class="accent-dot"></span>
+          八卦上下重卦 8×8 速查矩陣
+        </h2>
+        <p class="section-desc">
+          依先天八卦次序（乾、兌、離、震、巽、坎、艮、坤）排列。直欄為<strong>上卦（外卦）</strong>，橫列為<strong>下卦（內卦）</strong>，點擊任一格即可閱讀該卦詳解。
+        </p>
+
+        <!-- 上下卦快速組合查詢器 -->
+        <div class="trigram-picker">
+          <div class="picker-field">
+            <label for="pick-upper">選擇上卦（外卦）</label>
+            <select id="pick-upper" class="select-box"></select>
+          </div>
+          <div class="picker-field">
+            <label for="pick-lower">選擇下卦（內卦）</label>
+            <select id="pick-lower" class="select-box"></select>
+          </div>
+          <button type="button" class="btn btn-primary" id="btn-lookup-trigrams">查閱對應卦象詳解</button>
+          <div id="trigram-quick-preview" style="font-family:var(--font-serif); font-size:1.02rem; color:var(--cinnabar); font-weight:700; margin-left:auto;"></div>
+        </div>
+
+        <div class="matrix-wrap">
+          <table class="matrix-table" id="matrix-table">
+            <!-- 由 app.js 動態渲染 8x8 矩陣 -->
+          </table>
+        </div>
+
+        <!-- 朱熹《卦名次序歌》 -->
+        <div class="song-box">
+          <h3 class="section-heading" style="font-size:1.12rem;">
+            <span class="accent-dot"></span>
+            朱熹《周易本義・卦名次序歌》（點擊卦名直接查閱）
+          </h3>
+          <div class="song-lines" id="zhuxi-song">
+            <!-- 由 app.js 渲染可點擊歌訣 -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: 古代占卜法與規則 -->
+    <section id="tab-guide" class="tab-panel" role="tabpanel">
+      <div class="card" style="margin-bottom:1.25rem;">
+        <h2 class="section-heading">
+          <span class="accent-dot"></span>
+          中國古代占卜智慧演進：從甲骨、蓍草到銅錢起卦
+        </h2>
+        <p class="section-desc">
+          整合傳統易學典籍與占卜方法，一次看懂古人如何透過自然徵兆與陰陽變化推演吉凶與進退之道。
+        </p>
+        <div class="guide-grid">
+          <div class="guide-step">
+            <span class="guide-step-num">第一階段・商周</span>
+            <h3>龜甲獸骨（甲骨卜）</h3>
+            <p>
+              上古先民於龜腹甲或牛肩胛骨鑽鑿凹穴，以火燒灼使其產生「卜」字形裂紋（兆象），由貞人根據裂紋走向與聲響判斷吉凶，並將占辭刻於甲骨之上，形成珍貴的甲骨文。
+            </p>
+          </div>
+          <div class="guide-step">
+            <span class="guide-step-num">第二階段・周代</span>
+            <h3>蓍草大衍筮法</h3>
+            <p>
+              《易經・繫辭》記載「大衍之數五十，其用四十有九」，以四十九根蓍草經歷「分二、掛一、揲四、歸奇」三變而成一爻，十八變而成一卦，程序莊重繁複，多用於邦國大事。
+            </p>
+          </div>
+          <div class="guide-step">
+            <span class="guide-step-num">第三階段・漢唐至今</span>
+            <h3>銅錢起卦（金錢卦）</h3>
+            <p>
+              西漢京房後逐漸流行以三枚銅錢代蓍草，簡便卻完整保留陰陽老少變化。雙手合扣三枚銅錢誠心搖擲<strong>六次</strong>，由下而上依序記下初爻至上爻，即可得出本卦與變卦。
+            </p>
+          </div>
+        </div>
+
+        <h3 class="section-heading" style="font-size:1.15rem; margin-top:0.5rem;">
+          <span class="accent-dot"></span>
+          三枚銅錢「頭（正面）／尾（反面）」陰陽對照表
+        </h3>
+        <table class="ref-table">
+          <thead>
+            <tr>
+              <th>傳統古錢法（頭字＝陰2、尾背＝陽3）</th>
+              <th>現代硬幣法（頭正＝陽3、尾反＝陰2）</th>
+              <th>總數</th>
+              <th>爻象名稱</th>
+              <th>卦畫符號</th>
+              <th>動靜與變化</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>三枚皆尾（三背）</td>
+              <td>三枚皆頭（三正）</td>
+              <td><strong>9</strong>（3+3+3）</td>
+              <td><strong style="color:var(--cinnabar);">老陽（重）</strong></td>
+              <td>⚊ ○</td>
+              <td><strong>動爻</strong>：本卦為陽，變卦轉為陰</td>
+            </tr>
+            <tr>
+              <td>一尾兩頭（一背二字）</td>
+              <td>一頭兩尾（一正二反）</td>
+              <td><strong>7</strong>（3+2+2）</td>
+              <td>少陽（單）</td>
+              <td>⚊</td>
+              <td>靜爻：本卦與變卦皆為陽</td>
+            </tr>
+            <tr>
+              <td>兩尾一頭（二背一字）</td>
+              <td>兩頭一尾（二正一反）</td>
+              <td><strong>8</strong>（3+3+2）</td>
+              <td>少陰（拆）</td>
+              <td>⚋</td>
+              <td>靜爻：本卦與變卦皆為陰</td>
+            </tr>
+            <tr>
+              <td>三枚皆頭（三字）</td>
+              <td>三枚皆尾（三反）</td>
+              <td><strong>6</strong>（2+2+2）</td>
+              <td><strong style="color:var(--cinnabar);">老陰（交）</strong></td>
+              <td>⚋ ×</td>
+              <td><strong>動爻</strong>：本卦為陰，變卦轉為陽</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 class="section-heading" style="font-size:1.15rem; margin-top:1.5rem;">
+          <span class="accent-dot"></span>
+          三卦解析：本卦、互卦、變卦的作用與推算法
+        </h3>
+        <p class="section-desc" style="margin-bottom:1rem;">
+          占卜成卦後，系統會同時排出三個互相呼應的卦象，構成「起點（現狀）→ 過程（內在演變）→ 結果（趨勢）」的完整脈絡。
+        </p>
+        <div class="guide-grid">
+          <div class="guide-step">
+            <span class="guide-step-num">一・本卦（現狀）</span>
+            <h3>現狀與起點</h3>
+            <p>
+              <strong>作用：</strong>反映當下的處境、問題本質與出發點，是整個解卦的核心基準。
+            </p>
+            <div class="formula-pill">
+              推算方式：由六次擲幣由下而上（初爻至上爻）直接排成；7 與 9 畫陽爻 ⚊，6 與 8 畫陰爻 ⚋。
+            </div>
+          </div>
+
+          <div class="guide-step">
+            <span class="guide-step-num">二・互卦（過程）</span>
+            <h3>過程與內在演變</h3>
+            <p>
+              <strong>作用：</strong>揭示表象之下潛藏的變化動力、中段發展過程與看不見的內部影響因素。
+            </p>
+            <div class="formula-pill">
+              推算方式：抽去本卦初爻與上爻，取第 2、3、4 爻作下卦（內互），第 3、4、5 爻作上卦（外互）。
+            </div>
+          </div>
+
+          <div class="guide-step">
+            <span class="guide-step-num">三・變卦／之卦（趨勢）</span>
+            <h3>未來趨勢與結局</h3>
+            <p>
+              <strong>作用：</strong>顯示事態歷經動爻轉化後的未來走向與最終結果；若六爻皆無動爻則為「靜卦」，無變卦。
+            </p>
+            <div class="formula-pill">
+              推算方式：將本卦動爻陰陽反轉（老陽 9 → 陰爻 ⚋、老陰 6 → 陽爻 ⚊），少陽 7 與少陰 8 維持不變。
+            </div>
+          </div>
+        </div>
+
+        <h3 class="section-heading" style="font-size:1.15rem; margin-top:1.5rem;">
+          <span class="accent-dot"></span>
+          朱熹《易學啟蒙》變爻斷卦法則
+        </h3>
+        <table class="ref-table">
+          <thead>
+            <tr>
+              <th>動爻數量</th>
+              <th>斷卦主要依據</th>
+              <th>解讀重點</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>0 個動爻（靜卦）</strong></td>
+              <td>看 <strong>本卦卦辭</strong></td>
+              <td>局勢平穩無劇變，以本卦整體卦辭與大象傳為核心指引。</td>
+            </tr>
+            <tr>
+              <td><strong>1 個動爻</strong></td>
+              <td>看 <strong>本卦該動爻之爻辭</strong></td>
+              <td>最明確的關鍵轉折點，專注該爻辭並輔以變卦背景。</td>
+            </tr>
+            <tr>
+              <td><strong>2 個動爻</strong></td>
+              <td>看 <strong>本卦兩動爻，以上爻為主、下爻為輔</strong></td>
+              <td>兩個關鍵力量互動，位置較高之爻權重較大。</td>
+            </tr>
+            <tr>
+              <td><strong>3 個動爻</strong></td>
+              <td>看 <strong>本卦卦辭（現狀）與變卦卦辭（趨勢）合參</strong></td>
+              <td>局勢正處大幅過渡期，由本卦之貞走向變卦之悔。</td>
+            </tr>
+            <tr>
+              <td><strong>4 個動爻</strong></td>
+              <td>看 <strong>變卦中兩個不變之爻，以下爻為主</strong></td>
+              <td>變化過半改以變卦為重心，觀其靜止之處以定吉凶。</td>
+            </tr>
+            <tr>
+              <td><strong>5 個動爻</strong></td>
+              <td>看 <strong>變卦中唯一不變之爻的爻辭</strong></td>
+              <td>五爻皆動唯餘一靜，以變卦該靜爻作為核心斷語。</td>
+            </tr>
+            <tr>
+              <td><strong>6 個動爻（全變）</strong></td>
+              <td>乾看<strong>用九</strong>、坤看<strong>用六</strong>；其餘看<strong>變卦卦辭</strong></td>
+              <td>物極必反全面翻轉，直接以變卦卦辭論斷。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- 卦象詳解彈出視窗 -->
+  <div class="modal-backdrop" id="hex-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-header-left">
+          <div class="modal-symbol" id="modal-symbol">䷀</div>
+          <div>
+            <h2 class="modal-title" id="modal-title">第 1 卦・乾為天</h2>
+            <div class="modal-sub" id="modal-sub">上乾下乾・乾宮屬金</div>
+          </div>
+        </div>
+        <button type="button" class="modal-close" id="modal-close" aria-label="關閉詳解視窗">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body">
+        <!-- 動態載入卦象詳解 -->
+      </div>
+      <div class="modal-nav-footer">
+        <button type="button" class="btn btn-sm" id="modal-prev">← 上一卦</button>
+        <span id="modal-page-info" style="font-size:0.84rem; color:var(--ink-secondary);">第 1 / 64 卦</span>
+        <button type="button" class="btn btn-sm" id="modal-next">下一卦 →</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>周易六十四卦詳解・傳統易學文化參考與互動起卦工具</p>
+    <p style="margin-top:0.3rem;">
+      參考資料：<a href="https://www.zhouyi.cc/zhouyi/yijing64/" target="_blank" rel="noopener">周易六十四卦詳解</a> ・
+      <a href="https://zh.wikipedia.org/wiki/%E5%91%A8%E6%98%93%E5%85%AD%E5%8D%81%E5%9B%9B%E5%8D%A6%E5%88%97%E8%A1%A8" target="_blank" rel="noopener">維基百科周易六十四卦列表</a> ・
+      <a href="https://www.youtube.com/shorts/EXIjF1wMfTU" target="_blank" rel="noopener">古代占卜與銅錢起卦參考</a>
+    </p>
+  </footer>
+
+  <script src="data_upper.js"></script>
+  <script src="data_lower.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
